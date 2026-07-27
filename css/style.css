@@ -1,0 +1,525 @@
+/*Reset*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/*background*/
+body{
+    height: 100vh;
+    background: linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/*container*/
+.App{
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+/*Navbar*/
+.navbar{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.menu-btn , .theme-btn{
+border: none;
+background: #f1f2ff;
+width:42px;
+height: 42px;
+border-radius: 12px;
+cursor: pointer;
+transition: all 0.3s ease;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.menu-btn i, .theme-btn i {
+    font-size: 16px;
+    color: #6c5ce7;
+}
+
+/*hover*/
+.menu-btn:hover{
+    background: #fd79a8;
+    transform: scale(1.1);
+}
+.menu-btn:hover i {
+    color: #fff;
+}
+
+.theme-btn:hover{
+    background: #2d3436;
+    transform: scale(1.1);
+}
+.theme-btn:hover i{
+    color: #ffeaa7;
+}
+
+/*title*/
+.title{
+    font-size: 32px;
+    font-weight: bold;
+    background:linear-gradient(90deg,#6c5ce7,#a29bfe,#fd79a8);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.subtitle{
+text-align: center;
+letter-spacing: 2px;
+margin-bottom: 10px;
+}
+
+/*input*/
+.input-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #e0e5ec;
+    padding: 12px;
+    border-radius: 20px;
+    box-shadow: 8px 8px 15px #c5c9d3, -8px -8px 15px #ffffffff
+}
+
+.input-box input{
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 15px;
+    border-radius: 15px;
+    background: #e0e5ec;
+    font-size: 14px;
+    color: #5555;
+    box-shadow: inset 4px 4px 8px #fab8e7, inset -4px -4px 8px #ffffffff
+}
+
+.input-box input::placeholder{
+    color: #999;
+}
+
+#add-btn{
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: linear-gradient(186deg,#a18cd1,#fbc2eb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#add-btn i{
+color: #fff;
+font-size: 18px;
+}
+#add-btn:hover{
+    transform: scale(1.1);
+}
+
+/*fillters*/
+.filters{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filter-btn{
+    flex: 1;
+    border: none;
+    padding: 12px 0;
+    border-radius: 20px;
+    background: #e0e5ec;
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3 ease;
+    box-shadow: 5px 5px 10px #c5c9d3;
+}
+/*hover*/
+.filter-btn:hover{
+    transform: translateY(-2px);
+}
+
+.filter-btn.active{
+    background: linear-gradient(-90deg,#a18cd1,#fbc2eb);
+}
+
+/*TODO list*/
+.todo-list{
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+}
+
+.todo-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg,#fdfbfb,#ebedee);
+    padding: 14px 20px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+}
+
+.left{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.todo-item input[type="checkbox"]{
+    width: 18px;
+    height: 18px;
+    accent-color: #7f5af0;
+    cursor: pointer;
+}
+
+.todo-item span{
+    font-size: 16px;
+    color: #333;
+    transition: 0.3s;
+}
+
+.todo-item.completed span {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.right{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.todo-item button{
+    border: none;
+    background: #f3f4f6;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.todo-item button:hover{
+    background: #e0e5ef;
+}
+
+.edit i{
+    color: #3b82f6;
+}
+
+.delete i{ 
+    color: #ef4444;
+}
+
+/*footer*/
+.footer{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 12px;
+    font-size: 14px;
+    background: rgba(250, 250, 250, 0.5);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.footer i {
+    color: #7f5af0;
+}
+
+#today-date{
+    font-weight: 500;
+    color: #333;
+}
+
+/*modal*/
+.modal{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden{
+    display: none;
+}
+
+.modal-content{
+    background:linear-gradient(90deg,#b2aaee,#a29bfe,#f9aac5);;
+    padding: 20px;
+   border-radius: 12px;
+   width: 300px;
+   text-align: center;
+}
+
+.modal-input{
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.modal-actions{
+    display: flex;
+    justify-content: space-between;
+}
+
+.save-btn{
+    background: linear-gradient(45deg,#a18cd1,#fbc2eb);
+    color: black;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cancel-btn{
+    background: #ccc;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* DARK MODE  */
+
+body.dark {
+    background: linear-gradient(135deg,#2b2d42,#1a1a2e);
+}
+
+/* container */
+body.dark .App{
+    background: #1f2235;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* navbar buttons */
+body.dark .menu-btn,
+body.dark .theme-btn{
+    background: #2a2d44;
+}
+
+body.dark .menu-btn i,
+body.dark .theme-btn i{
+    color: #a29bfe;
+}
+
+/* title */
+body.dark .subtitle{
+    color: #bbb;
+}
+
+/* input box */
+body.dark .input-box{
+    background: #2a2d44;
+    box-shadow: 6px 6px 12px #161827,
+                -6px -6px 12px #32365a;
+}
+
+body.dark .input-box input{
+    background: #2a2d44;
+    color: #eee;
+    box-shadow: inset 3px 3px 6px #161827,
+                inset -3px -3px 6px #32365a;
+}
+
+body.dark .input-box input::placeholder{
+    color: #888;
+}
+
+/* add button (همون گرادینت حفظ شده) */
+body.dark #add-btn{
+    background: linear-gradient(186deg,#6c5ce7,#fd79a8);
+}
+
+/* filters */
+body.dark .filter-btn{
+    background: #2a2d44;
+    color: #ccc;
+    box-shadow: 4px 4px 8px #161827;
+}
+
+body.dark .filter-btn.active{
+    background: linear-gradient(-90deg,#6c5ce7,#fd79a8);
+    color: #fff;
+}
+
+/* todo item */
+body.dark .todo-item{
+    background: linear-gradient(90deg,#23243a,#2c2f4a);
+}
+
+body.dark .todo-item span{
+    color: #eee;
+}
+
+body.dark .todo-item.completed span{
+    color: #777;
+}
+
+/* buttons */
+body.dark .todo-item button{
+    background: #2a2d44;
+}
+
+body.dark .todo-item button:hover{
+    background: #35385a;
+}
+
+/* footer */
+body.dark .footer{
+    background: rgba(30,30,50,0.6);
+}
+
+body.dark #today-date{
+    color: #ccc;
+}
+
+/* modal */
+body.dark .modal-content{
+    background: #1f2235;
+    color: #fff;
+}
+
+body.dark .modal-input{
+    background: #2a2d44;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+body.dark .cancel-btn{
+    background: #555;
+    color: #fff;
+}
+
+
+
+
+
+/* Responsive Design */
+
+
+@media (max-width: 768px) {
+    .App {
+        width: 90%;
+        padding: 18px;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+
+    .input-box input {
+        padding: 12px;
+    }
+
+    #add-btn {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .App {
+        width: 100%;
+        border-radius: 15px;
+        padding: 15px;
+    }
+
+    .navbar {
+        margin-bottom: 15px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    /* input */
+    .input-box {
+        padding: 8px;
+        border-radius: 15px;
+    }
+
+    .input-box input {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    #add-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* filters */
+    .filters {
+        gap: 6px;
+    }
+
+    .filter-btn {
+        font-size: 12px;
+        padding: 10px 0;
+    }
+
+    /* todo */
+    .todo-item {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .todo-item span {
+        font-size: 14px;
+    }
+
+    /* دکمه‌ها کوچیک‌تر */
+    .todo-item button {
+        padding: 6px;
+    }
+
+    /* footer */
+    .footer {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    /* modal */
+    .modal-content {
+        width: 90%;
+    }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width , initial-scale=1.0"/>
+    <link rel="stylesheet" href="./style.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" rel="stylesheet">
+    <title>Todo App</title>
+</head>
+<body>
+    <div class="App">
+    <!--NavBar-->
+        <div class="navbar">
+            <button class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <button class="theme-btn" id="theme-toggle">
+                <i class="fas fa-sun"></i>
+            </button>
+        </div>
+    <!--Title-->
+    <h1 class="title"> To-Do List</h1>
+    <p class="subtitle">plan your day,achieve your goals</p>
+    <!--Input-->
+    <div class="input-box">
+        <input type="text" id="todo-input" placeholder="Add a new task..."/>
+        <button id="add-btn">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+    <!--Filters-->
+    <div class="filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Completed</button>
+        <button class="filter-btn">Uncompleted</button>
+    </div>
+    <!--TODO list-->
+    <ul class="todo-list" id="todo-list">
+    </ul>
+    <!--footer-->
+    <div class="footer">
+        <i class=" fas fa-calendar"></i>
+        <span id="today-date">july4, 2026</span>
+    </div>
+    </div>
+    <!--modal-->
+    <div class="modal hidden">
+        <div class="modal-content">
+            <h3> edit task </h3>
+            <input type="text" class="modal-input">
+            <div class="modal-actions">
+                <button class="save-btn">save</button>
+                <button class="cancel-btn">cancel</button>
+            </div>
+        </div>
+    </div>
+  <script type="module" src="main.js"></script>
+</body>
