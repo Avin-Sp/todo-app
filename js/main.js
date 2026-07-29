@@ -20,9 +20,10 @@ let currentTask = null;
 
 
 //  ADD TASK
+
 function addToList(textFromLoad = null, completed = false, skipSave = false) {
-  const taskText = textFromLoad ? textFromLoad : input.value.trim();
-  if (!taskText || typeof taskText !== "string") return;
+  const taskText = typeof textFromLoad === "string"? textFromLoad: input.value.trim();
+  if (!taskText) return;
 
   const li = createTodoElement(taskText, completed, {
     onToggle: handleToggle,
@@ -105,7 +106,7 @@ function getActiveFilter() {
 
 
 // EVENTS
-addBtn.addEventListener("click", addToList);
+addBtn.addEventListener("click", () => addToList());
 
 filterButtons.forEach(btn => {
   btn.addEventListener("click", () => setActiveFilter(btn));

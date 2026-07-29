@@ -14,7 +14,7 @@ export function saveToLocalStorage() {
 
 export function loadFromLocalStorage(addToList) {
   const data = JSON.parse(localStorage.getItem("tasks")) || [];
-
+  document.querySelector(".todo-list").innerHTML = "";
   data.forEach(task => {
     addToList(task.text, task.completed, true);
   });
